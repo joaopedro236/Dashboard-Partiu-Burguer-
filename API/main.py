@@ -11,6 +11,7 @@ from API.Routers.authorization import router as authorization
 from API.Middlewares.AuthMiddleware import AuthMiddleware
 from API.Routers.editOrder import router as editOrder
 from API.Routers.deleteOrder import router as deleteOrder
+from API.Routers.public import router as public
 import time
 from collections import defaultdict
 import os
@@ -62,6 +63,7 @@ app.include_router(sendVerification)
 app.include_router(authorization)
 app.include_router(deleteOrder)
 app.include_router(editOrder)
+app.include_router(public)
 
 @app.on_event("startup")
 def startup():
