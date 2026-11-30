@@ -3,6 +3,7 @@ from fastapi.responses import JSONResponse
 from API.Databases.Conn.redis import redis
 
 PUBLIC_ROUTES = {
+    ("GET", "/"),
     ("GET", "/authorization"),
     ("POST", "/verify-code"),
     ("POST", "/send-verification"),
