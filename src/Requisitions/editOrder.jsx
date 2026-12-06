@@ -9,7 +9,11 @@ export default async function editOrder(order_name, edit) {
                 formData.append('nameToBeReplaced', order_name)
 
                 Object.entries(edit).forEach(([key, value]) => {
-                    formData.append(key, value)
+                    if (Array.isArray(value)) {
+                        value.forEach((item) => formData.append(key, item))
+                    } else {
+                        formData.append(key, value)
+                    }
                 })
 
                 return formData

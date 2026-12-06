@@ -86,6 +86,17 @@
   line-height: 1.7;
 }
 
+.CreateOrder form select[multiple] {
+  min-height: 150px;
+  height: 150px;
+  padding: 8px;
+}
+
+.CreateOrder form select[multiple] option {
+  padding: 9px 10px;
+  border-radius: 6px;
+}
+
 .CreateOrder form button,
 .CreateOrder form button[type="submit"] {
   width: 100%;

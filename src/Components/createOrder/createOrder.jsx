@@ -47,12 +47,21 @@ export default function CreateOrder({section,order}){
                 <label htmlFor="description">Descrição do pedido</label>
                 <textarea name="description" id="description" placeholder="Sua descrição" required></textarea>
                 <label htmlFor="SelectSnacksForTheCombo">Selecionar lanches para o combo</label>
-                <select name="snacks" id="SelectSnacksForTheCombo" multiple>
-                    {order.map((item) => (
-                        <option key={item.id} value={item.id}>
-                            {item.name}
-                        </option>
-                    ))}
+                <select name="snacks" id="SelectSnacksForTheCombo" multiple size="6">
+                    {order.length === 0 ? (
+                        <option value="" disabled>Nenhum pedido disponível</option>
+                    ) : (
+                        order.map((item, index) => {
+                            const itemId = item?.Id ?? item?.id ?? item?.ID
+                            const itemName = item?.Name ?? item?.name ?? item?.Nome
+
+                            return (
+                                <option key={itemId ?? index} value={itemId ?? ""}>
+                                    {itemName || "Pedido sem nome"}
+                                </option>
+                            )
+                        })
+                    )}
                 </select>
                 <button type="submit" disabled={loading}>{loading ? "Carregando" : "Enviar"}</button>
             </form>

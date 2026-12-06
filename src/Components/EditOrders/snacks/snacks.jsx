@@ -6,14 +6,14 @@ export default function snacksEdit({ order, section }) {
 
         const formData = new FormData(e.target)
         const order_name = formData.get('orderName')
-        const snack = formData.get('snacks')
+        const snacks = formData.getAll('snacks')
 
-        await editOrder(order_name, { snacks: snack })
+        await editOrder(order_name, { snacks })
 
     }
     return (
         <>
-            <section className={`snackEdit flex-col gap-2.5 items-center justify-center w-full h-screen ${section == 'editSnacks' ? 'flex' : 'hidden'}`}>
+            <section className={`editOrder flex-col gap-2.5 items-center justify-center w-full h-screen ${section == 'editSnacks' ? 'flex' : 'hidden'}`}>
                 <header>
 
                     <h1>Editar a escolha do lanche em combo etc</h1>
@@ -22,19 +22,23 @@ export default function snacksEdit({ order, section }) {
                 <form onSubmit={handleSubmit}>
 
                     <select name="orderName" required>
-                        {order?.map((orderMap, index) => (
-                            <option key={index} value={orderMap.Name}>
-                                {orderMap.name})
+                        {order?.map((orderMap) => (
+                            <option key={orderMap?.Id ?? orderMap?.id} value={orderMap?.Name ?? orderMap?.name}>
+                                {orderMap?.Name ?? orderMap?.name ?? "Pedido sem nome"}
                             </option>
                         ))}
                     </select>
                     <label htmlFor="SelectSnacksForTheCombo">Selecionar lanches para o combo</label>
-                    <select name="snacks" id="SelectSnacksForTheCombo" multiple>
-                        {order.map((item) => (
-                            <option key={item.id} value={item.id}>
-                                {item.name}
-                            </option>
-                        ))}
+                    <select name="snacks" id="SelectSnacksForTheCombo" multiple size="6">
+                        {order.length === 0 ? (
+                            <option value="" disabled>Nenhum pedido disponível</option>
+                        ) : (
+                            order.map((item, index) => (
+                                <option key={item?.Id ?? item?.id ?? index} value={item?.Id ?? item?.id ?? ""}>
+                                    {item?.Name ?? item?.name ?? item?.Nome ?? "Pedido sem nome"}
+                                </option>
+                            ))
+                        )}
                     </select>
                     <button type="submit">Edit</button>
                 </form>
