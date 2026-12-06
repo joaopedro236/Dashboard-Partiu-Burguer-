@@ -56,13 +56,13 @@ export default function CreateOrder({section,order}){
                 <input type="file" name="image" id="file" accept="image/*" placeholder="imagem do pedido" required />
 
                 <label htmlFor="type">Tipo</label>
-                <select name="type" id="type" required>
-                    <option value="Artesanal" onclick={() => setType("Artesanal")}>Artesanal</option>
-                    <option value="Tradicional" onclick={() => setType("Tradicional")}>Tradicional</option>
-                    <option value="Porção" onclick={() => setType("Porção")}>Porção</option>
-                    <option value="Bebida" onclick={() => setType("Bebida")}>Bebida</option>
-                    <option value="Combo Artesanal" onclick={() => setType("Combo Artesanal")}>Combo Artesanal</option>
-                    <option value="Combo Tradicional" onclick={() => setType("Combo Tradicional")}>Combo Tradicional</option>
+                <select name="type" id="type" onChange={(e) => setType(e.target.value)} required>
+                    <option value="Artesanal">Artesanal</option>
+                    <option value="Tradicional">Tradicional</option>
+                    <option value="Porção">Porção</option>
+                    <option value="Bebida">Bebida</option>
+                    <option value="Combo Artesanal">Combo Artesanal</option>
+                    <option value="Combo Tradicional">Combo Tradicional</option>
                 </select>
 
                 <label htmlFor="description">Descrição do pedido</label>
