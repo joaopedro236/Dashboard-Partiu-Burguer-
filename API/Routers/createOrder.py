@@ -102,7 +102,7 @@ async def edit_order(
         }
 
         if snacks is not None:
-            updates["snacks"] = snacks
+            updates["snacks"] = [] if snacks == [""] else snacks
 
         if image:
             content = await image.read()

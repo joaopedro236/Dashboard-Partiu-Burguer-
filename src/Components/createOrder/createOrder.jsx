@@ -11,6 +11,8 @@ export default function CreateOrder({section,order}){
         e.preventDefault()
         const form = e.currentTarget
         const resultInputs = new FormData(form)
+        resultInputs.delete("snacks")
+        selectedSnacks.forEach((snackId) => resultInputs.append("snacks", snackId))
 
         const created = await createOrderRequisition(setLoading, resultInputs)
 

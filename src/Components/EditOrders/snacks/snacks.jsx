@@ -1,22 +1,40 @@
 import '../editOrder.css'
 import editOrder from '../../../Requisitions/editOrder'
+import { useState } from 'react'
+
 export default function SnacksEdit({ order, section }) {
+    const [snacksOpen, setSnacksOpen] = useState(false)
+    const [selectedSnacks, setSelectedSnacks] = useState([])
+
     const handleSubmit = async (e) => {
         e.preventDefault()
 
         const formData = new FormData(e.target)
         const order_name = formData.get('orderName')
-        const snacks = formData.getAll('snacks')
+        const snacks = selectedSnacks
 
         await editOrder(order_name, { snacks })
 
     }
+
+    const toggleSnack = (itemId) => {
+        setSelectedSnacks((current) =>
+            current.includes(itemId)
+                ? current.filter((id) => id !== itemId)
+                : [...current, itemId]
+        )
+    }
+
+    const selectedNames = order
+        .filter((item) => selectedSnacks.includes(String(item?.Id ?? item?.id ?? item?.ID)))
+        .map((item) => item?.Name ?? item?.name ?? item?.Nome)
+
     return (
         <>
             <section className={`editOrder flex-col gap-2.5 items-center justify-center w-full h-screen ${section == 'editSnacks' ? 'flex' : 'hidden'}`}>
                 <header>
 
-                    <h1>Editar a escolha do lanche em combo etc</h1>
+                    <h1>Editar a escolha do lanche em combo </h1>
                     <p>preenche os inputs e edita</p>
                 </header>
                 <form onSubmit={handleSubmit}>
@@ -29,17 +47,42 @@ export default function SnacksEdit({ order, section }) {
                         ))}
                     </select>
                     <label htmlFor="SelectSnacksForTheCombo">Selecionar lanches para o combo</label>
-                    <select name="snacks" id="SelectSnacksForTheCombo" multiple size="6">
-                        {order.length === 0 ? (
-                            <option value="" disabled>Nenhum pedido disponível</option>
-                        ) : (
-                            order.map((item, index) => (
-                                <option key={item?.Id ?? item?.id ?? index} value={item?.Id ?? item?.id ?? ""}>
-                                    {item?.Name ?? item?.name ?? item?.Nome ?? "Pedido sem nome"}
-                                </option>
-                            ))
+                    <div className="snackSelect" id="SelectSnacksForTheCombo">
+                        <button
+                            type="button"
+                            className="snackSelectControl"
+                            aria-expanded={snacksOpen}
+                            onClick={() => setSnacksOpen((open) => !open)}
+                        >
+                            <span>{selectedNames.length ? selectedNames.join(", ") : "Selecionar lanches"}</span>
+                            <span aria-hidden="true">{snacksOpen ? "▲" : "▼"}</span>
+                        </button>
+                        {snacksOpen && (
+                            <div className="snackSelectOptions">
+                                {order.length === 0 ? (
+                                    <p>Nenhum pedido disponível</p>
+                                ) : (
+                                    order.map((item, index) => {
+                                        const itemId = String(item?.Id ?? item?.id ?? item?.ID ?? index)
+                                        const itemName = item?.Name ?? item?.name ?? item?.Nome ?? "Pedido sem nome"
+
+                                        return (
+                                            <label className="snackOption" key={itemId}>
+                                                <input
+                                                    type="checkbox"
+                                                    name="snacks"
+                                                    value={itemId}
+                                                    checked={selectedSnacks.includes(itemId)}
+                                                    onChange={() => toggleSnack(itemId)}
+                                                />
+                                                <span>{itemName}</span>
+                                            </label>
+                                        )
+                                    })
+                                )}
+                            </div>
                         )}
-                    </select>
+                    </div>
                     <button type="submit">Edit</button>
                 </form>
             </section>
