@@ -10,7 +10,7 @@ def getOrder():
     cursor = None
     try:
         conn, cursor = connect_database_Order()
-        cursor.execute("select id, name, description, image_url, price, active, type, display_order from Orders ORDER BY COALESCE(display_order, 999999), id ASC")
+        cursor.execute("select id, name, description, image_url, price, active, type, display_order, snacks from Orders ORDER BY COALESCE(display_order, 999999), id ASC")
         result = cursor.fetchall()
         return [
             {
@@ -21,7 +21,8 @@ def getOrder():
                 "Price": row[4],
                 "Active": row[5],
                 'Type': row[6],
-                'DisplayOrder': row[7]
+                'DisplayOrder': row[7],
+                'Snacks': row[8]    
             }
             for row in result
         ]

@@ -7,3 +7,4 @@ class createOrderSchema(BaseModel):
     image_url: str
     price: float
     type: str
+    snacks: list[str] | None = None

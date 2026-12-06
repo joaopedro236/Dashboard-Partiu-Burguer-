@@ -8,3 +8,4 @@ class EditOrder(BaseModel):
     price: Optional[float] = None
     image_url: Optional[str] = None
     type: Optional[str] = None
+    snacks: Optional[list[str]] = None

@@ -12,7 +12,8 @@ def edit_order(
     description: str = Form(None),
     price: float = Form(None),
     type: str = Form(None),
-    image: UploadFile = File(None)
+    image: UploadFile = File(None),
+    snacks: list[str] | None = Form(None)
 ):
     conn = None
     cursor = None
@@ -24,7 +25,8 @@ def edit_order(
             "name": name,
             "description": description,
             "price": price,
-            "type": type
+            "type": type,
+            "snacks": snacks
         }
 
         updates = {

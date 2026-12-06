@@ -18,7 +18,8 @@ async def create_order(
     description: str = Form(...),
     price: float = Form(...),
     type: str = Form(...),
-    image: UploadFile = File(...)
+    image: UploadFile = File(...),
+    snacks: list[str] | None = Form(None)
 ):
     conn = None
     cursor = None
@@ -53,10 +54,10 @@ async def create_order(
         conn, cursor = connect_database_Order()
 
         cursor.execute("""
-            INSERT INTO orders (name, description, image_url, price, type, active)
-            VALUES (%s, %s, %s, %s, %s, %s)
+            INSERT INTO orders (name, description, image_url, price, type, active, snacks)
+            VALUES (%s, %s, %s, %s, %s, %s, %s)
             RETURNING id
-        """, (name, description, image_url, price, type, True))
+        """, (name, description, image_url, price, type, True, snacks))
 
         conn.commit()
 
@@ -78,7 +79,8 @@ async def edit_order(
     description: str = Form(None),
     price: float = Form(None),
     type: str = Form(None),
-    image: UploadFile = File(None)
+    image: UploadFile = File(None),
+    snacks: list[str] | None = Form(None)
 ):
     conn = None
     cursor = None

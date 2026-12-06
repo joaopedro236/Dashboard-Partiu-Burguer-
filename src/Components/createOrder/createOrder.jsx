@@ -2,7 +2,7 @@ import "./createOrder.css"
 import { useState } from "react"
 import createOrderRequisition from "../../Requisitions/createOrder"
 
-export default function CreateOrder({section}){
+export default function CreateOrder({section,order}){
     const [loading, setLoading] = useState(false)
 
     const handleSubmit = async (e) => {
@@ -46,7 +46,14 @@ export default function CreateOrder({section}){
 
                 <label htmlFor="description">Descrição do pedido</label>
                 <textarea name="description" id="description" placeholder="Sua descrição" required></textarea>
-
+                <label htmlFor="SelectSnacksForTheCombo">Selecionar lanches para o combo</label>
+                <select name="snacks" id="SelectSnacksForTheCombo" multiple>
+                    {order.map((item) => (
+                        <option key={item.id} value={item.id}>
+                            {item.name}
+                        </option>
+                    ))}
+                </select>
                 <button type="submit" disabled={loading}>{loading ? "Carregando" : "Enviar"}</button>
             </form>
         </section>
