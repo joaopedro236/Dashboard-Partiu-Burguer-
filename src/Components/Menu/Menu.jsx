@@ -23,8 +23,7 @@ export default function Menu({ setSection }) {
                     <li className={`menuEditOption ${editActiveOrder ? '' : 'hidden'}`} onClick={() => navigateTo("editPrice")}>• Editar Preço</li>
                     <li className={`menuEditOption ${editActiveOrder ? '' : 'hidden'}`} onClick={() => navigateTo("editImage")}>• Editar Imagem</li>
                     <li className={`menuEditOption ${editActiveOrder ? '' : 'hidden'}`} onClick={() => navigateTo("editType")}>• Editar Tipo</li>
-                    <li className={`menuEditOption ${editActiveOrder ? '' : 'hidden'}`} onClick={() => navigateTo("editSnacks")}>• Editar lanche que escolhe no combo</li>
-                    <li className={`menuEditOption ${editActiveOrder ? '' : 'hidden'}`} onClick={() => navigateTo("editQuantityOfSnacks")}>• Editar quantidade de lanches</li>
+                    <li className={`menuEditOption ${editActiveOrder ? '' : 'hidden'}`} onClick={() => navigateTo("editSnacks")}>• Editar opções do combo</li>
                     <li onClick={() => navigateTo("deleteOrder")}>Deletar Pedido</li>
                 </ul>
             </section>

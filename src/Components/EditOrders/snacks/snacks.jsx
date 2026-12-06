@@ -12,9 +12,13 @@ export default function SnacksEdit({ order, section }) {
         const formData = new FormData(e.target)
         const order_name = formData.get('orderName')
         const snacks = selectedSnacks
+        const quantityValue = formData.get('QuantityOfSnacks')
+        const quantityOfSnacks = quantityValue ? Number(quantityValue) : null
+        const updates = quantityOfSnacks !== null
+            ? { snacks, QuantityOfSnacks: quantityOfSnacks }
+            : { snacks }
 
-        await editOrder(order_name, { snacks })
-
+        await editOrder(order_name, updates)
     }
 
     const toggleSnack = (itemId) => {
@@ -33,12 +37,10 @@ export default function SnacksEdit({ order, section }) {
         <>
             <section className={`editOrder flex-col gap-2.5 items-center justify-center w-full h-screen ${section == 'editSnacks' ? 'flex' : 'hidden'}`}>
                 <header>
-
-                    <h1>Editar a escolha do lanche em combo </h1>
-                    <p>preenche os inputs e edita</p>
+                    <h1>Editar opções do combo</h1>
+                    <p>Selecione os lanches e a quantidade permitida no combo</p>
                 </header>
                 <form onSubmit={handleSubmit}>
-
                     <select name="orderName" required>
                         {order?.map((orderMap) => (
                             <option key={orderMap?.Id ?? orderMap?.id} value={orderMap?.Name ?? orderMap?.name}>
@@ -83,7 +85,16 @@ export default function SnacksEdit({ order, section }) {
                             </div>
                         )}
                     </div>
-                    <button type="submit">Edit</button>
+                    <label htmlFor="QuantityOfSnacks">Quantidade de lanches permitida</label>
+                    <input
+                        type="number"
+                        name="QuantityOfSnacks"
+                        id="QuantityOfSnacks"
+                        min="1"
+                        step="1"
+                        placeholder="Quantidade de lanches"
+                    />
+                    <button type="submit">Editar</button>
                 </form>
             </section>
         </>
