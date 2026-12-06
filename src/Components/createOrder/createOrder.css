@@ -47,6 +47,10 @@
   font-weight: 600;
 }
 
+.CreateOrder form > label[for="QuantityOfSnacks"] {
+  text-align: center;
+}
+
 .CreateOrder form input,
 .CreateOrder form select,
 .CreateOrder form textarea {
@@ -217,6 +221,8 @@
 
   .CreateOrder form textarea,
   .CreateOrder form label[for="SelectSnacksForTheCombo"],
+  .CreateOrder form label[for="QuantityOfSnacks"],
+  .CreateOrder form #QuantityOfSnacks,
   .CreateOrder form .snackSelect,
   .CreateOrder form button {
     grid-column: 1 / -1;
