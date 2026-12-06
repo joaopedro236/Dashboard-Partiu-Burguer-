@@ -13,7 +13,7 @@ import DescriptionEdit from "./Components/EditOrders/descriptionEdit/description
 import ImageEdit from "./Components/EditOrders/imageEdit/imageEdit.jsx"
 import PriceEdit from "./Components/EditOrders/priceEdit/priceEdit.jsx"
 import TypeEdit from "./Components/EditOrders/typeEdit/typeEdit.jsx"
-import snacksEdit from "./Components/EditOrders/snacks/snacks.jsx"
+import SnacksEdit from "./Components/EditOrders/snacks/snacks.jsx"
 import getOrder from "./Requisitions/getOrderRequisition.jsx"
 import DeleteOrder from "./Components/DeleteOrder/DeleteOrder.jsx"
 
@@ -40,7 +40,7 @@ function App() {
       <PriceEdit order={order} section={section} />
       <ImageEdit order={order} section={section} />
       <TypeEdit order={order} section={section} />
-      <snacksEdit order={order} section={section} />
+      <SnacksEdit order={order} section={section} />
     </>
   )
 }

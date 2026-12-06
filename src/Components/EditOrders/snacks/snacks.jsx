@@ -1,6 +1,6 @@
 import '../editOrder.css'
 import editOrder from '../../../Requisitions/editOrder'
-export default function snacksEdit({ order, section }) {
+export default function SnacksEdit({ order, section }) {
     const handleSubmit = async (e) => {
         e.preventDefault()
 

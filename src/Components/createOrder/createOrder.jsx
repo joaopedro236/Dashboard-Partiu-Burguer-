@@ -4,6 +4,8 @@ import createOrderRequisition from "../../Requisitions/createOrder"
 
 export default function CreateOrder({section,order}){
     const [loading, setLoading] = useState(false)
+    const [snacksOpen, setSnacksOpen] = useState(false)
+    const [selectedSnacks, setSelectedSnacks] = useState([])
 
     const handleSubmit = async (e) => {
         e.preventDefault()
@@ -14,8 +16,22 @@ export default function CreateOrder({section,order}){
 
         if (created) {
             form.reset()
+            setSelectedSnacks([])
+            setSnacksOpen(false)
         }
     }
+
+    const toggleSnack = (itemId) => {
+        setSelectedSnacks((current) =>
+            current.includes(itemId)
+                ? current.filter((id) => id !== itemId)
+                : [...current, itemId]
+        )
+    }
+
+    const selectedNames = order
+        .filter((item) => selectedSnacks.includes(String(item?.Id ?? item?.id ?? item?.ID)))
+        .map((item) => item?.Name ?? item?.name ?? item?.Nome)
 
     return(
         <>
@@ -47,22 +63,42 @@ export default function CreateOrder({section,order}){
                 <label htmlFor="description">Descrição do pedido</label>
                 <textarea name="description" id="description" placeholder="Sua descrição" required></textarea>
                 <label htmlFor="SelectSnacksForTheCombo">Selecionar lanches para o combo</label>
-                <select name="snacks" id="SelectSnacksForTheCombo" multiple size="6">
-                    {order.length === 0 ? (
-                        <option value="" disabled>Nenhum pedido disponível</option>
-                    ) : (
-                        order.map((item, index) => {
-                            const itemId = item?.Id ?? item?.id ?? item?.ID
-                            const itemName = item?.Name ?? item?.name ?? item?.Nome
+                <div className="snackSelect" id="SelectSnacksForTheCombo">
+                    <button
+                        type="button"
+                        className="snackSelectControl"
+                        aria-expanded={snacksOpen}
+                        onClick={() => setSnacksOpen((open) => !open)}
+                    >
+                        <span>{selectedNames.length ? selectedNames.join(", ") : "Selecionar lanches"}</span>
+                        <span aria-hidden="true">{snacksOpen ? "▲" : "▼"}</span>
+                    </button>
+                    {snacksOpen && (
+                        <div className="snackSelectOptions">
+                            {order.length === 0 ? (
+                                <p>Nenhum pedido disponível</p>
+                            ) : (
+                                order.map((item, index) => {
+                                    const itemId = String(item?.Id ?? item?.id ?? item?.ID ?? index)
+                                    const itemName = item?.Name ?? item?.name ?? item?.Nome ?? "Pedido sem nome"
 
-                            return (
-                                <option key={itemId ?? index} value={itemId ?? ""}>
-                                    {itemName || "Pedido sem nome"}
-                                </option>
-                            )
-                        })
+                                    return (
+                                        <label className="snackOption" key={itemId}>
+                                            <input
+                                                type="checkbox"
+                                                name="snacks"
+                                                value={itemId}
+                                                checked={selectedSnacks.includes(itemId)}
+                                                onChange={() => toggleSnack(itemId)}
+                                            />
+                                            <span>{itemName}</span>
+                                        </label>
+                                    )
+                                })
+                            )}
+                        </div>
                     )}
-                </select>
+                </div>
                 <button type="submit" disabled={loading}>{loading ? "Carregando" : "Enviar"}</button>
             </form>
         </section>
