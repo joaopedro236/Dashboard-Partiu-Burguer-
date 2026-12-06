@@ -105,7 +105,7 @@ export default function CreateOrder({section,order}){
                         </div>
                     )}
                 </div>
-                <label htmlFor='QuantityOfSnacks' className={`${type === "Combo Artesanal" || type === "Combo Tradicional" ? "block" : "hidden!"}`}>Quantidade de lanche pra selecionar no combo</label>
+                <label htmlFor="QuantityOfSnacks" className={`${type === "Combo Artesanal" || type === "Combo Tradicional" ? "block" : "hidden!"}`}>Quantidade de lanches para selecionar no combo</label>
                 <input type="number" name="QuantityOfSnacks" className={`${type === "Combo Artesanal" || type === "Combo Tradicional" ? "block" : "hidden!"}`} id="QuantityOfSnacks" placeholder="Digite a quantidade de lanches que pode ser selecionado no combo"/>
                 <button type="submit" disabled={loading}>{loading ? "Carregando" : "Enviar"}</button>
             </form>

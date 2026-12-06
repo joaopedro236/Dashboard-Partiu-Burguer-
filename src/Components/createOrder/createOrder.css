@@ -41,6 +41,12 @@
   box-shadow: 0 25px 70px rgba(0, 0, 0, 0.22);
 }
 
+.CreateOrder form > label {
+  color: #e2e8f0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
 .CreateOrder form input,
 .CreateOrder form select,
 .CreateOrder form textarea {
