@@ -4,11 +4,14 @@
         const handleSubmit = async (e) => {
         e.preventDefault()
 
-        const formData = new FormData(e.target)
+        const form = e.currentTarget
+        const formData = new FormData(form)
         const order_name = formData.get('orderName')
         const description = formData.get('editDescription')
 
-        await editOrder(order_name, { description })
+        if (await editOrder(order_name, { description })) {
+            form.reset()
+        }
 
     }
         return (

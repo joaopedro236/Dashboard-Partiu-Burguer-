@@ -9,7 +9,8 @@ export default function SnacksEdit({ order, section }) {
     const handleSubmit = async (e) => {
         e.preventDefault()
 
-        const formData = new FormData(e.target)
+        const form = e.currentTarget
+        const formData = new FormData(form)
         const order_name = formData.get('orderName')
         const snacks = selectedSnacks
         const quantityValue = formData.get('QuantityOfSnacks')
@@ -18,7 +19,11 @@ export default function SnacksEdit({ order, section }) {
             ? { snacks, QuantityOfSnacks: quantityOfSnacks }
             : { snacks }
 
-        await editOrder(order_name, updates)
+        if (await editOrder(order_name, updates)) {
+            form.reset()
+            setSelectedSnacks([])
+            setSnacksOpen(false)
+        }
     }
 
     const toggleSnack = (itemId) => {

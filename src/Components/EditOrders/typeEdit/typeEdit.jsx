@@ -6,11 +6,14 @@ export default function typeEdit({ order, section }) {
     const handleSubmit = async (e) => {
         e.preventDefault()
 
-        const formData = new FormData(e.target)
+        const form = e.currentTarget
+        const formData = new FormData(form)
         const order_name = formData.get('orderName')
         const type = formData.get('editType')
 
-        await editOrder(order_name, { type })
+        if (await editOrder(order_name, { type })) {
+            form.reset()
+        }
     }
 
     return (

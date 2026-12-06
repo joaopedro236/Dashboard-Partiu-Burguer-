@@ -6,12 +6,15 @@ export default function ImageEdit({ order, section }) {
     const handleSubmit = async (e) => {
         e.preventDefault()
 
-        const formData = new FormData(e.target)
+        const form = e.currentTarget
+        const formData = new FormData(form)
 
         const order_name = formData.get('orderName')
         const image = formData.get('editImage')
 
-        await editOrder(order_name, { image })
+        if (await editOrder(order_name, { image })) {
+            form.reset()
+        }
     }
 
     return (

@@ -6,11 +6,14 @@ export default function priceEdit({ order, section }) {
     const handleSubmit = async (e) => {
         e.preventDefault()
 
-        const formData = new FormData(e.target)
+        const form = e.currentTarget
+        const formData = new FormData(form)
         const order_name = formData.get('orderName')
         const price = Number(formData.get('editPrice'))
 
-        await editOrder(order_name, { price })
+        if (await editOrder(order_name, { price })) {
+            form.reset()
+        }
     }
 
     return (

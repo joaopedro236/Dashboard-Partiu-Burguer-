@@ -28,10 +28,12 @@ export default async function editOrder(order_name, edit) {
             throw new Error(data?.Error || data?.detail || 'Não foi possível editar o pedido.')
         }
         alert('Pedido editado com sucesso')
+        return true
     }
     catch (error) {
         console.error(error)
         alert(error instanceof Error ? error.message : 'Não foi possível editar o pedido.')
+        return false
     }
 
 }

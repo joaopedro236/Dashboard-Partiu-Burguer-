@@ -4,11 +4,14 @@ export default function nameEdit( { order,section }) {
     const handleSubmit = async (e) => {
     e.preventDefault()
 
-    const formData = new FormData(e.target)
+    const form = e.currentTarget
+    const formData = new FormData(form)
     const order_name = formData.get('orderName')
     const name = formData.get('editName')
 
-    await editOrder(order_name, { name })
+    if (await editOrder(order_name, { name })) {
+        form.reset()
+    }
 
 }
     return (
