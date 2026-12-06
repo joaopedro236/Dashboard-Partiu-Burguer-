@@ -8,3 +8,4 @@ class createOrderSchema(BaseModel):
     price: float
     type: str
     snacks: list[str] | None = None
+    QuantityOfSnacks: int | None = None

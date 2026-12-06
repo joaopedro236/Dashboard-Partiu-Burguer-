@@ -13,12 +13,19 @@ def edit_order(
     price: float = Form(None),
     type: str = Form(None),
     image: UploadFile = File(None),
-    snacks: list[str] | None = Form(None)
+    snacks: list[str] | None = Form(None),
+    QuantityOfSnacks: int | None = Form(None)
 ):
     conn = None
     cursor = None
 
     try:
+        if QuantityOfSnacks is not None and QuantityOfSnacks <= 0:
+            return {
+                "Status": False,
+                "Error": "QuantityOfSnacks deve ser maior que zero"
+            }
+
         conn, cursor = connect_database_Order()
 
         updates = {
@@ -26,7 +33,8 @@ def edit_order(
             "description": description,
             "price": price,
             "type": type,
-            "snacks": snacks
+            "snacks": snacks,
+            "quantity_of_snacks": QuantityOfSnacks
         }
 
         updates = {

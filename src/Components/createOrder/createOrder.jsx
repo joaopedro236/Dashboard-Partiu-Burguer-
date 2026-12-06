@@ -6,13 +6,16 @@ export default function CreateOrder({section,order}){
     const [loading, setLoading] = useState(false)
     const [snacksOpen, setSnacksOpen] = useState(false)
     const [selectedSnacks, setSelectedSnacks] = useState([])
-
+    const [type, setType] = useState("")
     const handleSubmit = async (e) => {
         e.preventDefault()
         const form = e.currentTarget
         const resultInputs = new FormData(form)
         resultInputs.delete("snacks")
         selectedSnacks.forEach((snackId) => resultInputs.append("snacks", snackId))
+        if (!resultInputs.get("QuantityOfSnacks")) {
+            resultInputs.delete("QuantityOfSnacks")
+        }
 
         const created = await createOrderRequisition(setLoading, resultInputs)
 
@@ -54,18 +57,19 @@ export default function CreateOrder({section,order}){
 
                 <label htmlFor="type">Tipo</label>
                 <select name="type" id="type" required>
-                    <option value="Artesanal">Artesanal</option>
-                    <option value="Tradicional">Tradicional</option>
-                    <option value="Porção">Porção</option>
-                    <option value="Bebida">Bebida</option>
-                    <option value="Combo Artesanal">Combo Artesanal</option>
-                    <option value="Combo Tradicional">Combo Tradicional</option>
+                    <option value="Artesanal" onclick={() => setType("Artesanal")}>Artesanal</option>
+                    <option value="Tradicional" onclick={() => setType("Tradicional")}>Tradicional</option>
+                    <option value="Porção" onclick={() => setType("Porção")}>Porção</option>
+                    <option value="Bebida" onclick={() => setType("Bebida")}>Bebida</option>
+                    <option value="Combo Artesanal" onclick={() => setType("Combo Artesanal")}>Combo Artesanal</option>
+                    <option value="Combo Tradicional" onclick={() => setType("Combo Tradicional")}>Combo Tradicional</option>
                 </select>
 
                 <label htmlFor="description">Descrição do pedido</label>
                 <textarea name="description" id="description" placeholder="Sua descrição" required></textarea>
-                <label htmlFor="SelectSnacksForTheCombo">Selecionar lanches para o combo</label>
-                <div className="snackSelect" id="SelectSnacksForTheCombo">
+                <p className={`text-sm text-red-600 ${type === "Combo Artesanal" || type === "Combo Tradicional" ? "block" : "hidden!"}`}>Não é obrigatorio preencher a partir daqui</p>
+                <label htmlFor="SelectSnacksForTheCombo" className={`${type === "Combo Artesanal" || type === "Combo Tradicional" ? "block" : "hidden!"}`}>Selecionar lanches para o combo</label>
+                <div   className={`snackSelect ${type === "Combo Artesanal" || type === "Combo Tradicional" ? "block" : "hidden!"}`} id="SelectSnacksForTheCombo">
                     <button
                         type="button"
                         className="snackSelectControl"
@@ -101,6 +105,8 @@ export default function CreateOrder({section,order}){
                         </div>
                     )}
                 </div>
+                <label htmlFor='QuantityOfSnacks' className={`${type === "Combo Artesanal" || type === "Combo Tradicional" ? "block" : "hidden!"}`}>Quantidade de lanche pra selecionar no combo</label>
+                <input type="number" name="QuantityOfSnacks" id="QuantityOfSnacks" placeholder="Digite a quantidade de lanches que pode ser selecionado no combo"/>
                 <button type="submit" disabled={loading}>{loading ? "Carregando" : "Enviar"}</button>
             </form>
         </section>

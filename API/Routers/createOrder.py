@@ -19,7 +19,8 @@ async def create_order(
     price: float = Form(...),
     type: str = Form(...),
     image: UploadFile = File(...),
-    snacks: list[str] | None = Form(None)
+    snacks: list[str] | None = Form(None),
+    QuantityOfSnacks: int | None = Form(None)
 ):
     conn = None
     cursor = None
@@ -29,7 +30,19 @@ async def create_order(
 
         if not content:
             return {"Status": False, "Error": "Imagem vazia"}
+        snacks = [s for s in (snacks or []) if s.strip()]
 
+        if bool(snacks) != (QuantityOfSnacks is not None):
+            return {
+                "Status": False,
+                "Error": "snacks e QuantityOfSnacks devem ser preenchidos juntos"
+            }
+
+        if QuantityOfSnacks is not None and QuantityOfSnacks <= 0:
+            return {
+                "Status": False,
+                "Error": "QuantityOfSnacks deve ser maior que zero"
+            }
         save_image = requests.post(
             "https://api.imgbb.com/1/upload",
             params={"key": IMGBB_URL},
@@ -54,10 +67,10 @@ async def create_order(
         conn, cursor = connect_database_Order()
 
         cursor.execute("""
-            INSERT INTO orders (name, description, image_url, price, type, active, snacks)
-            VALUES (%s, %s, %s, %s, %s, %s, %s)
+            INSERT INTO orders (name, description, image_url, price, type, active, snacks, quantity_of_snacks)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
             RETURNING id
-        """, (name, description, image_url, price, type, True, snacks))
+        """, (name, description, image_url, price, type, True, snacks, QuantityOfSnacks))
 
         conn.commit()
 
@@ -66,89 +79,6 @@ async def create_order(
     except Exception as e:
         if conn:
             conn.rollback()
-        return {"Status": False, "Error": str(e)}
-
-    finally:
-        release_database(conn, cursor, pool_Order)
-
-
-@router.patch("/editOrder")
-async def edit_order(
-    nameToBeReplaced: str = Form(...),
-    name: str = Form(None),
-    description: str = Form(None),
-    price: float = Form(None),
-    type: str = Form(None),
-    image: UploadFile = File(None),
-    snacks: list[str] | None = Form(None)
-):
-    conn = None
-    cursor = None
-
-    try:
-        conn, cursor = connect_database_Order()
-
-        updates = {
-            "name": name,
-            "description": description,
-            "price": price,
-            "type": type
-        }
-
-        updates = {
-            field: value
-            for field, value in updates.items()
-            if value is not None
-        }
-
-        if snacks is not None:
-            updates["snacks"] = [] if snacks == [""] else snacks
-
-        if image:
-            content = await image.read()
-
-            save_image = requests.post(
-                "https://api.imgbb.com/1/upload",
-                params={"key": IMGBB_URL},
-                files={
-                    "image": (
-                        image.filename,
-                        content,
-                        image.content_type
-                    )
-                },
-                timeout=10
-            )
-
-            if not save_image.ok:
-                return {
-                    "Status": False,
-                    "Error": save_image.status_code
-                }
-
-            save_image_data = save_image.json()
-            updates["image_url"] = save_image_data["data"]["url"]
-
-        if not updates:
-            return {"Status": False, "Error": "No fields submitted"}
-
-        for field, value in updates.items():
-            cursor.execute(
-                f"UPDATE orders SET {field} = %s WHERE name = %s",
-                (value, nameToBeReplaced)
-            )
-
-        conn.commit()
-
-        return {
-            "Status": True,
-            "updates": list(updates.keys())
-        }
-
-    except Exception as e:
-        if conn:
-            conn.rollback()
-
         return {"Status": False, "Error": str(e)}
 
     finally:
