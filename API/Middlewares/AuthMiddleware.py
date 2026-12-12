@@ -4,6 +4,7 @@ from API.Databases.Conn.redis import redis
 
 PUBLIC_ROUTES = {
     ("GET", "/"),
+    ("HEAD", "/"),
     ("GET", "/authorization"),
     ("POST", "/verify-code"),
     ("POST", "/send-verification"),
